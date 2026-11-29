@@ -1,3 +1,4 @@
+import math
 class MinStack:
 
     def __init__(self):
@@ -29,7 +30,7 @@ class MinStack:
     def top(self) -> int:
         n = len(self.stack)
         if n == 0: 
-            return null
+            return None
         return self.stack[len(self.stack)-1]['value']
         
 
