@@ -1,3 +1,4 @@
+print("=== Day 3 ===")
 
 def readInput():
     tree_map = []

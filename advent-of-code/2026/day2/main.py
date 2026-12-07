@@ -1,3 +1,5 @@
+print("=== Day 2 ===")
+
 waypoints = "roygbv"
 n = len(waypoints)
 command = input()
