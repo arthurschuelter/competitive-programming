@@ -11,20 +11,25 @@ def readInput():
 
 
 def countSquare(tree_map, i, j, it):
+    i0, i1 = i, i+it
+    j0, j1 = j, j+it
     return 1 if (1==1
-        and tree_map[i][j] == "#"
-        and tree_map[i][j+it] == "#" 
-        and tree_map[i+it][j] == "#" 
-        and tree_map[i+it][j+it] == "#") else 0
+        and tree_map[i0][j0] == "#"
+        and tree_map[i0][j1] == "#" 
+        and tree_map[i1][j0] == "#" 
+        and tree_map[i1][j1] == "#") else 0
 
 
 def countSquareRotated(tree_map, i, j, it):
     count = 0
     for o in range(it):
-        if (tree_map[i][j+o] == "#" 
-            and tree_map[i+o][j+it] == "#" 
-            and tree_map[i+it][j+it-o] == "#" 
-            and tree_map[i+it-o][j] == "#"):
+        i0, i1 = i, i+it
+        j0, j1 = j, j+it
+        if (1==1
+            and tree_map[i0  ][j0+o] == "#" 
+            and tree_map[i0+o][j1  ] == "#" 
+            and tree_map[i1  ][j1-o] == "#" 
+            and tree_map[i1-o][j0  ] == "#"):
                 count += 1
     
     return count
@@ -37,16 +42,33 @@ def countTreesSilver(tree_map):
 
     for i in range(n_i):
         for j in range(n_j):
-            # if tree_map[i][j] == ".":
-            #     continue
+            if tree_map[i][j] == ".":
+                continue
             for it in range(1, n_i):
                 if i+it >= n_i or j+it >= n_j:
                     break
                 
-                # count += countSquare(tree_map, i, j, it)
+                count += countSquare(tree_map, i, j, it)
+
+    return count
+
+
+def countTreesGold(tree_map):
+    count = 0
+    n_i = len(tree_map)
+    n_j = len(tree_map[0])
+
+    for i in range(n_i):
+        for j in range(n_j):
+            for it in range(1, n_i):
+                if i+it >= n_i or j+it >= n_j:
+                    break
+                
                 count += countSquareRotated(tree_map, i, j, it)
 
     return count
 
 tree_map = readInput()
-print(countTreesSilver(tree_map))
+
+print(f"Silver:\t{countTreesSilver(tree_map)}")
+print(f"Gold:\t{countTreesGold(tree_map)}")
